@@ -1,0 +1,1131 @@
+﻿@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard - MOWASLA";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+            .user-info strong {
+                color: #00d4ff;
+            }
+
+        .logout-btn {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .logout-btn:hover {
+                background: #00b8d4;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+            }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b8d4 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+            .welcome-section h1 {
+                font-size: 2.2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .welcome-section p {
+                font-size: 1.1rem;
+                opacity: 0.95;
+            }
+
+        .alert {
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left-color: #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7c2d12;
+            border-left-color: #ef4444;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left-color: #f59e0b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            }
+
+            .card h2 {
+                color: #1a1a2e;
+                margin-bottom: 1.5rem;
+                border-bottom: 3px solid #00d4ff;
+                padding-bottom: 0.8rem;
+                font-size: 1.3rem;
+            }
+
+        .wallet-info {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .wallet-balance {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: #00d4ff;
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .btn:hover:not(:disabled) {
+                background: #00b8d4;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(0, 212, 255, 0.3);
+            }
+
+            .btn:disabled {
+                background: #9ca3af;
+                cursor: not-allowed;
+                transform: none;
+                opacity: 0.7;
+            }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+            .btn-danger:hover:not(:disabled) {
+                background: #dc2626;
+            }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+            .btn-success:hover:not(:disabled) {
+                background: #059669;
+            }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+            .form-input:focus, .form-select:focus {
+                outline: none;
+                border-color: #00d4ff;
+                box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+            }
+
+            .form-input:disabled, .form-select:disabled {
+                background: #f3f4f6;
+                cursor: not-allowed;
+            }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            border-left: 4px solid #00d4ff;
+            transition: all 0.3s ease;
+        }
+
+            .stat:hover {
+                transform: scale(1.05);
+            }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .driver-card {
+            border: 2px solid #e5e7eb;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+            .driver-card:hover {
+                border-color: #00d4ff;
+                background: #f0f9ff;
+                transform: translateX(5px);
+                box-shadow: 0 4px 12px rgba(0, 212, 255, 0.15);
+            }
+
+            .driver-card.selected {
+                border-color: #00d4ff;
+                background: #e0f2fe;
+                box-shadow: 0 4px 12px rgba(0, 212, 255, 0.25);
+            }
+
+        .driver-name {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .driver-rating {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .driver-vehicle {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .ride-item {
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+            .ride-item:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+
+        .ride-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ride-info {
+            flex: 1;
+        }
+
+        .ride-date {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .ride-id {
+            font-weight: 600;
+            margin-top: 0.3rem;
+            color: #1a1a2e;
+        }
+
+        .ride-fare {
+            color: #00d4ff;
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .ride-locations {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .ride-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .ride-status {
+            padding: 0.5rem 1rem;
+            border-radius: 0.4rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-ongoing {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #7c2d12;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            width: auto;
+            margin-top: 0;
+            margin-left: 0.5rem;
+        }
+
+        .fare-preview {
+            background: #f0f9ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+            border: 2px solid #00d4ff;
+        }
+
+        .fare-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .fare-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            table th, table td {
+                padding: 1rem;
+                text-align: left;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            table th {
+                background: #f3f4f6;
+                font-weight: 600;
+                color: #1a1a2e;
+            }
+
+            table tr:hover {
+                background: #f9fafb;
+            }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+        }
+
+            .modal.active {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+            .modal-content h2 {
+                color: #1a1a2e;
+                margin-bottom: 1.5rem;
+            }
+
+            .modal-content label {
+                display: block;
+                margin-bottom: 0.6rem;
+                color: #1a1a2e;
+                font-weight: 600;
+            }
+
+            .modal-content textarea {
+                width: 100%;
+                padding: 0.8rem;
+                border: 2px solid #e5e7eb;
+                border-radius: 0.5rem;
+                font-family: inherit;
+                margin-bottom: 1rem;
+                resize: vertical;
+            }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+            .modal-buttons button {
+                flex: 1;
+            }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+            <svg width="45" height="45" viewBox="0 0 100 100" style="filter: drop-shadow(0 4px 8px rgba(0, 212, 255, 0.4));">
+                <defs>
+                    <linearGradient id="carGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00d4ff" />
+                        <stop offset="100%" style="stop-color:#0099cc" />
+                    </linearGradient>
+                </defs>
+                <rect x="15" y="35" width="70" height="35" rx="8" fill="url(#carGrad)" />
+                <rect x="60" y="38" width="22" height="15" rx="3" fill="#1a1a2e" opacity="0.3" />
+                <rect x="20" y="40" width="12" height="12" rx="2" fill="#1a1a2e" opacity="0.3" />
+                <rect x="35" y="40" width="12" height="12" rx="2" fill="#1a1a2e" opacity="0.3" />
+                <circle cx="30" cy="70" r="8" fill="#1a1a2e" />
+                <circle cx="30" cy="70" r="5" fill="#6b7280" />
+                <circle cx="70" cy="70" r="8" fill="#1a1a2e" />
+                <circle cx="70" cy="70" r="5" fill="#6b7280" />
+            </svg>
+            <span style="font-size: 1.8rem; font-weight: bold; letter-spacing: 2px;">MOWASLA</span>
+        </div>
+
+        <div class="user-info">
+            <div><strong>@Model.UserName</strong> (@Model.UserType)</div>
+            <form method="post" asp-page-handler="Logout" style="display:inline;">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </nav>
+   
+      
+         <div>
+        @if (Model.UserType == "Admin")
+        {
+            <a href="/AdminManagement" style="color: white; text-decoration: none; margin-right: 2rem;">
+                <button style="background: #00d4ff; color: #1a1a2e; border: none; padding: 0.6rem 1.5rem;
+                              border-radius: 0.4rem; cursor: pointer; font-weight: 600;">
+                    👥 Admin Management
+                </button>
+            </a>}
+
+       
+    </div>
+    @if (Model.UserType == "Admin")
+    {
+        <a href="/Reports" style="color: white; text-decoration: none; margin-right: 1rem;">
+            <button style="background: #10b981; color: white; border: none; padding: 0.6rem 1.5rem;
+                          border-radius: 0.4rem; cursor: pointer; font-weight: 600;">
+                📊 Reports
+            </button>
+        </a>
+    }
+  
+        
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome back, @Model.UserName!</h1>
+            <p>@(Model.UserType == "Passenger" ? "Book your ride now or manage your wallet" : Model.UserType == "Driver" ? "Check your active rides and earnings" : "Manage the platform")</p>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-error">
+                <strong>⚠️ Error:</strong> @TempData["ErrorMessage"]
+            </div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                <strong>✅ Success:</strong> @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (Model.UserType == "Passenger")
+        {
+            <!-- PASSENGER DASHBOARD -->
+            <div class="grid">
+                <div class="card">
+                    <h2>💳 Wallet</h2>
+                    <div class="wallet-info">
+                        <div class="balance-label">Current Balance</div>
+                        <div class="wallet-balance">EGP @Model.WalletBalance.ToString("F2")</div>
+                    </div>
+                    <form method="post" asp-page-handler="TopUp">
+                        <input type="number" name="TopUpAmount" class="form-input" placeholder="Enter amount (EGP)" step="0.01" min="1" required>
+                        <button type="submit" class="btn">💰 Add Money to Wallet</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>📊 Statistics</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">@Model.TotalRides</div>
+                            <div class="stat-label">Total Rides</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">@Model.CompletedRides</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Book a Ride</h2>
+                <form method="post" asp-page-handler="BookRide" id="bookRideForm">
+
+                    <!-- Location Selection -->
+                    <div class="form-group">
+                        <label class="form-label">📍 Pick-up Location:</label>
+                        <select name="StartLocationId" id="startLocation" class="form-select" required onchange="calculateEstimatedFare()">
+                            <option value="">Select pick-up location</option>
+                            @foreach (var location in Model.Locations)
+                            {
+                                <option value="@location.LocationId">@location.Street</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🎯 Drop-off Location:</label>
+                        <select name="EndLocationId" id="endLocation" class="form-select" required onchange="calculateEstimatedFare()">
+                            <option value="">Select drop-off location</option>
+                            @foreach (var location in Model.Locations)
+                            {
+                                <option value="@location.LocationId">@location.Street</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Fare Preview -->
+                    <div id="farePreview" class="fare-preview" style="display: none;">
+                        <div class="fare-label">Estimated Fare</div>
+                        <div class="fare-amount" id="fareAmount">EGP 0.00</div>
+                        <div class="fare-label" id="distanceInfo"></div>
+                    </div>
+
+                    <!-- Driver Selection -->
+                    <div class="form-group">
+                        <label class="form-label">👤 Select a Driver:</label>
+                        @if (Model.AvailableDrivers != null && Model.AvailableDrivers.Any())
+                        {
+                            @foreach (var driver in Model.AvailableDrivers.Take(5))
+                            {
+                                <div class="driver-card" onclick="selectDriver(@driver.DriverId, this)">
+                                    <div class="driver-name">@driver.Name</div>
+                                    <div class="driver-rating">@driver.Rating.ToString("F1") ⭐</div>
+                                    <div class="driver-vehicle">@driver.VehicleModel (@driver.PlateNumber)</div>
+                                </div>
+                            }
+                            <input type="hidden" name="SelectedDriverId" id="selectedDriverId" required>
+
+                            <button type="submit" class="btn" id="bookBtn" onclick="return confirmBooking()">📱 Book Ride Now</button>
+                        }
+                        else
+                        {
+                            <p style="text-align: center; color: #9ca3af;">No drivers available at the moment.</p>
+                        }
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2> Recent Rides</h2>
+                @if (Model.RecentRides != null && Model.RecentRides.Any())
+                {
+                    @foreach (var ride in Model.RecentRides)
+                    {
+                        <div class="ride-item">
+                            <div class="ride-header">
+                                <div class="ride-info">
+                                    <div class="ride-date">@ride.Date.ToString("MMMM dd, yyyy HH:mm")</div>
+                                    <div class="ride-id">Ride #@ride.RideId</div>
+                                    @if (!string.IsNullOrEmpty(ride.StartLocation) && !string.IsNullOrEmpty(ride.EndLocation))
+                                    {
+                                        <div class="ride-locations">📍 @ride.StartLocation → @ride.EndLocation</div>
+                                    }
+                                    <div class="ride-fare">Fare: EGP @ride.Fare.ToString("F2")</div>
+                                </div>
+                                <div class="ride-actions">
+                                    <span class="ride-status status-@ride.Status.ToLower()">@ride.Status</span>
+                                    @if (ride.Status.ToLower() == "ongoing")
+                                    {
+                                        <form method="post" asp-page-handler="CancelRide" style="display:inline;">
+                                            <input type="hidden" name="RideIdToCancel" value="@ride.RideId">
+                                            <button type="submit" class="btn btn-danger btn-small" onclick="return confirm('Are you sure you want to cancel this ride?')">Cancel</button>
+                                        </form>
+                                    }
+                                    @if (ride.Status.ToLower() == "completed")
+                                    {
+                                        <button class="btn btn-success btn-small" onclick="openFeedbackModal(@ride.RideId)">⭐ Rate</button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="text-align: center; color: #9ca3af; padding: 2rem;">No rides yet. Book your first ride now!</p>
+                }
+            </div>
+
+            <div class="card">
+                <h2>📝 Transaction History</h2>
+                @if (Model.Transactions != null && Model.Transactions.Any())
+                {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var trans in Model.Transactions.Take(10))
+                            {
+                                <tr>
+                                    <td>@trans.Date.ToString("MMM dd, yyyy HH:mm")</td>
+                                    <td>@trans.Type</td>
+                                    <td style="color: @(trans.Amount >= 0 ? "#10b981" : "#ef4444"); font-weight: 600;">
+                                        @(trans.Amount >= 0 ? "+" : "")EGP @trans.Amount.ToString("F2")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p style="text-align: center; color: #9ca3af; padding: 2rem;">No transactions yet.</p>
+                }
+            </div>
+        }
+        else if (Model.UserType == "Driver")
+        {
+            <!-- DRIVER DASHBOARD -->
+            <div class="card">
+                <h2>💰 Earnings & Wallet</h2>
+                <div class="wallet-info">
+                    <div class="balance-label">Current Wallet Balance</div>
+                    <div class="wallet-balance">EGP @Model.WalletBalance.ToString("F2")</div>
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: #f0f9ff; border-radius: 8px;">
+                    <div style="color: #6b7280; margin-bottom: 0.5rem;">Total Earnings (All-time)</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #10b981;">EGP @Model.TotalEarnings.ToString("F2")</div>
+                </div>
+            </div>
+                <div class="card">
+                    <h2>📈 Performance</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">@Model.TotalRides</div>
+                            <div class="stat-label">Total Rides</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">@Model.CompletedRides</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <strong>Your Rating:</strong> <span style="color: #fbbf24; font-weight: 600;">@Model.DriverRating.ToString("F1") ⭐</span>
+                    </div>
+                </div>
+            
+
+            <div class="card">
+                <h2> Active Rides</h2>
+                @if (Model.RecentRides != null && Model.RecentRides.Any(r => r.Status.ToLower() == "ongoing"))
+                {
+                    @foreach (var ride in Model.RecentRides.Where(r => r.Status.ToLower() == "ongoing"))
+                    {
+                        <div class="ride-item">
+                            <div class="ride-header">
+                                <div class="ride-info">
+                                    <div class="ride-date">@ride.Date.ToString("MMMM dd, yyyy HH:mm")</div>
+                                    <div class="ride-id">Ride #@ride.RideId</div>
+                                    @if (!string.IsNullOrEmpty(ride.StartLocation) && !string.IsNullOrEmpty(ride.EndLocation))
+                                    {
+                                        <div class="ride-locations">📍 @ride.StartLocation → @ride.EndLocation</div>
+                                    }
+                                    <div class="ride-fare">Fare: EGP @ride.Fare.ToString("F2")</div>
+                                </div>
+                                <form method="post" asp-page-handler="CompleteRide" style="display:inline;">
+                                    <input type="hidden" name="RideIdToComplete" value="@ride.RideId">
+                                    <button type="submit" class="btn btn-success btn-small">✅ Complete Ride</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="text-align: center; color: #9ca3af; padding: 2rem;">No active rides right now.</p>
+                }
+            </div>
+
+            <div class="card">
+                <h2>✅ Completed Rides</h2>
+                @if (Model.RecentRides != null && Model.RecentRides.Any(r => r.Status.ToLower() == "completed"))
+                {
+                    @foreach (var ride in Model.RecentRides.Where(r => r.Status.ToLower() == "completed").Take(5))
+                    {
+                        <div class="ride-item">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="color: #9ca3af;">@ride.Date.ToString("MMM dd, yyyy HH:mm")</div>
+                                    <div><strong>Ride #@ride.RideId</strong></div>
+                                    @if (!string.IsNullOrEmpty(ride.StartLocation) && !string.IsNullOrEmpty(ride.EndLocation))
+                                    {
+                                        <div class="ride-locations">📍 @ride.StartLocation → @ride.EndLocation</div>
+                                    }
+                                    <div style="color: #10b981; font-weight: 600;">Earned: EGP @ride.Fare.ToString("F2")</div>
+                                </div>
+                                <span class="ride-status status-completed">Completed</span>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="card">
+                <h2>⭐ Customer Feedback</h2>
+                @if (Model.DriverFeedbacks != null && Model.DriverFeedbacks.Any())
+                {
+                    @foreach (var feedback in Model.DriverFeedbacks.Take(5))
+                    {
+                        <div class="ride-item">
+                            <div><strong>@feedback.PassengerName</strong> - @feedback.Date.ToString("MMM dd, yyyy")</div>
+                            <div style="color: #fbbf24; font-weight: 600;">@string.Concat(Enumerable.Repeat("⭐", feedback.Rating))</div>
+                            <div style="margin-top: 0.5rem; color: #6b7280;">@feedback.Comment</div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="text-align: center; color: #9ca3af; padding: 2rem;">No feedback yet.</p>
+                }
+            </div>
+        }
+        else if (Model.UserType == "Admin")
+        {
+            <!-- ADMIN DASHBOARD -->
+            <div class="grid">
+                <div class="card">
+                    <h2>📊 System Overview</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">@Model.TotalRides</div>
+                            <div class="stat-label">Total Rides</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">@Model.CompletedRides</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <h2>👥 All Users</h2>
+                @if (Model.AllUsers != null && Model.AllUsers.Any())
+                {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model.AllUsers.Take(20))
+                            {
+                                <tr>
+                                    <td><span class="ride-status @(user.UserType == "Passenger" ? "status-completed" : "status-ongoing")">@user.UserType</span></td>
+                                    <td><strong>@user.Name</strong></td>
+                                    <td>@(user.Email ?? user.Phone)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+
+            <div class="card">
+                <h2>💳 All Transactions</h2>
+                @if (Model.Transactions != null && Model.Transactions.Any())
+                {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var trans in Model.Transactions)
+                            {
+                                <tr>
+                                    <td>#@trans.TransactionId</td>
+                                    <td>@trans.Date.ToString("MMM dd, HH:mm")</td>
+                                    <td>@trans.Type</td>
+                                    <td style="color: @(trans.Amount >= 0 ? "#10b981" : "#ef4444"); font-weight: 600;">
+                                        @(trans.Amount >= 0 ? "+" : "")EGP @trans.Amount.ToString("F2")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+
+            <div class="card">
+                <h2>Recent Rides</h2>
+                @if (Model.RecentRides != null && Model.RecentRides.Any())
+                {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ride ID</th>
+                                <th>Date</th>
+                                <th>Fare</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ride in Model.RecentRides)
+                            {
+                                <tr>
+                                    <td><strong>#@ride.RideId</strong></td>
+                                    <td>@ride.Date.ToString("MMM dd, HH:mm")</td>
+                                    <td>EGP @ride.Fare.ToString("F2")</td>
+                                    <td><span class="ride-status status-@ride.Status.ToLower()">@ride.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <h2>⭐ Rate Your Ride</h2>
+            <form method="post" asp-page-handler="SubmitFeedback">
+                <input type="hidden" name="RideIdForFeedback" id="rideIdForFeedback">
+
+                <label><strong>Rating (1-5 Stars):</strong></label>
+                <input type="number" name="FeedbackRating" class="form-input" min="1" max="5" required>
+
+                <label><strong>Comment:</strong></label>
+                <textarea name="FeedbackComment" rows="3" class="form-input" placeholder="Share your experience..."></textarea>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn">Submit Feedback</button>
+                    <button type="button" class="btn" style="background: #6b7280;" onclick="closeFeedbackModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Location data from server
+        const locations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Locations));
+
+        function selectDriver(driverId, element) {
+            document.querySelectorAll('.driver-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedDriverId').value = driverId;
+        }
+
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Earth radius in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                     Math.sin(dLon/2) * Math.sin(dLon/2);
+
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function calculateEstimatedFare() {
+            const startId = parseInt(document.getElementById('startLocation').value);
+            const endId = parseInt(document.getElementById('endLocation').value);
+
+            if (!startId || !endId || startId === endId) {
+                document.getElementById('farePreview').style.display = 'none';
+                return;
+            }
+
+            const startLoc = locations.find(l => l.locationId === startId);
+            const endLoc = locations.find(l => l.locationId === endId);
+
+            if (startLoc && endLoc) {
+                const distance = calculateDistance(
+                    startLoc.latitude, startLoc.longitude,
+                    endLoc.latitude, endLoc.longitude
+                );
+
+                const baseFare = 30.00;
+                const ratePerKm = 5.00;
+                const fare = baseFare + (distance * ratePerKm);
+
+                document.getElementById('fareAmount').textContent = `EGP ${fare.toFixed(2)}`;
+                document.getElementById('distanceInfo').textContent = `Distance: ${distance.toFixed(2)} km`;
+                document.getElementById('farePreview').style.display = 'block';
+            }
+        }
+
+               function confirmBooking() {
+            const driverId = document.getElementById('selectedDriverId').value;
+            const startId = document.getElementById('startLocation').value;
+            const endId = document.getElementById('endLocation').value;
+
+            if (!driverId) {
+                alert('Please select a driver first!');
+                return false;
+            }
+
+            if (!startId || !endId) {
+                alert('Please select pickup and drop-off locations!');
+                return false;
+            }
+
+            if (startId === endId) {
+                alert('Pickup and drop-off locations must be different!');
+                return false;
+            }
+
+            // Get the fare from the preview (if visible)
+            const farePreview = document.getElementById('farePreview');
+            const fareAmount = document.getElementById('fareAmount');
+
+            let confirmMessage = 'Confirm booking?\nThe fare will be calculated and deducted from your wallet.';
+
+            // If fare preview is visible, show the estimated amount
+            if (farePreview && farePreview.style.display !== 'none' && fareAmount) {
+                const fareText = fareAmount.textContent;
+                confirmMessage = `Confirm booking?\n${fareText} (estimated) will be deducted from your wallet.`;
+            }
+
+            return confirm(confirmMessage);
+        }
+
+        function openFeedbackModal(rideId) {
+            document.getElementById('rideIdForFeedback').value = rideId;
+            document.getElementById('feedbackModal').classList.add('active');
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('feedbackModal');
+            if (event.target === modal) {
+                closeFeedbackModal();
+            }
+        }
+
+        // Prevent double submission
+        let isSubmitting = false;
+        const bookForm = document.getElementById('bookRideForm');
+        if (bookForm) {
+            bookForm.addEventListener('submit', function(e) {
+                if (isSubmitting) {
+                    e.preventDefault();
+                    return false;
+                }
+                isSubmitting = true;
+                const btn = document.getElementById('bookBtn');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = 'Booking...';
+                }
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard loaded successfully');
+        });
+    </script>
+    <div id="crash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; display: none;">
+        <svg class="car" style="position: absolute; top: 50%; left: -200px; width: 150px; transform: translateY(-50%); transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);" viewBox="0 0 200 100">
+            <defs><linearGradient id="c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#0099cc" /></linearGradient></defs>
+            <rect x="20" y="40" width="160" height="40" rx="10" fill="url(#c)" />
+            <circle cx="50" cy="80" r="12" fill="#1a1a2e" />
+            <circle cx="150" cy="80" r="12" fill="#1a1a2e" />
+        </svg>
+        <svg class="glass" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s;" viewBox="0 0 1920 1080">
+            <path d="M 960 540 L 1300 150" stroke="rgba(255,255,255,0.9)" stroke-width="4" fill="none" />
+            <path d="M 960 540 L 600 100" stroke="rgba(255,255,255,0.9)" stroke-width="4" fill="none" />
+            <path d="M 960 540 L 1500 900" stroke="rgba(255,255,255,0.9)" stroke-width="4" fill="none" />
+            <path d="M 960 540 L 400 950" stroke="rgba(255,255,255,0.9)" stroke-width="4" fill="none" />
+            <circle cx="960" cy="540" r="35" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="5" />
+            <circle cx="960" cy="540" r="55" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="4" />
+        </svg>
+    </div>
+
+    <script>
+        @if (TempData["RideBookedAnimation"] != null)
+        {
+                <text>
+                window.addEventListener('DOMContentLoaded', () => {
+                    const d = document.getElementById('crash'), c = d.querySelector('.car'), g = d.querySelector('.glass'), b = document.body;
+                    d.style.display = 'block';
+                    setTimeout(() => c.style.left = '50%', 50);
+                    setTimeout(() => { let n = 0; const s = setInterval(() => { if (n++ < 10) b.style.transform = n % 2 ? 'translateX(10px)' : 'translateX(-10px)'; else { b.style.transform = ''; clearInterval(s); }}, 50); g.style.opacity = '1'; }, 1200);
+                    setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity 1s'; setTimeout(() => d.remove(), 1000); }, 3000);
+                });
+                </text>
+        }
+    </script>
+</body>
+</html>

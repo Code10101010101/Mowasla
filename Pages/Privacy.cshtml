@@ -1,0 +1,332 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: opacity 0.3s;
+        }
+
+            .navbar a:hover {
+                opacity: 0.7;
+            }
+
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .privacy-header {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+            .privacy-header h1 {
+                color: #1a1a2e;
+                margin-bottom: 10px;
+                font-size: 2.2rem;
+            }
+
+        .last-updated {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        .privacy-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+            .section h2 {
+                color: #1a1a2e;
+                font-size: 1.4rem;
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid #00d4ff;
+            }
+
+            .section p {
+                color: #6b7280;
+                margin-bottom: 1rem;
+                text-align: justify;
+            }
+
+            .section ul {
+                color: #6b7280;
+                margin-left: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .section li {
+                margin-bottom: 0.8rem;
+                line-height: 1.8;
+            }
+
+        .highlight {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-left: 4px solid #00d4ff;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b8d4 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+            .contact-box h3 {
+                margin-bottom: 1rem;
+                font-size: 1.2rem;
+            }
+
+            .contact-box p {
+                color: white;
+                margin-bottom: 0.5rem;
+            }
+
+            .contact-box a {
+                color: white;
+                text-decoration: underline;
+                font-weight: 600;
+            }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+            .footer p {
+                color: #d1d5db;
+                font-size: 0.9rem;
+            }
+
+            .footer a {
+                color: #00d4ff;
+                text-decoration: none;
+            }
+
+                .footer a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">MOWASLA</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/Privacy">Privacy</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="privacy-header">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last Updated: January 2025</p>
+        </div>
+
+        <div class="privacy-content">
+            <div class="section">
+                <h2>Introduction</h2>
+                <p>
+                    Welcome to MOWASLA ("we," "our," or "us"). We are committed to protecting your privacy and
+                    ensuring you have a positive experience on our platform. This Privacy Policy explains how we
+                    collect, use, disclose, and safeguard your information when you use our mobile application and website.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>1. Information We Collect</h2>
+                <p>We collect information in various ways, including:</p>
+                <ul>
+                    <li><strong>Personal Information:</strong> Name, email address, phone number, date of birth, and address</li>
+                    <li><strong>Account Information:</strong> Username, password, profile picture, and account preferences</li>
+                    <li><strong>Location Data:</strong> Real-time GPS location while using our service</li>
+                    <li><strong>Payment Information:</strong> Credit card, debit card, or digital wallet details</li>
+                    <li><strong>Device Information:</strong> Device type, operating system, unique device identifiers</li>
+                    <li><strong>Usage Data:</strong> Ride history, preferences, and interaction patterns</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>2. How We Use Your Information</h2>
+                <p>We use the information we collect for various purposes:</p>
+                <ul>
+                    <li>To provide and maintain our ride-sharing services</li>
+                    <li>To process payments and transactions securely</li>
+                    <li>To communicate with you about your account and service updates</li>
+                    <li>To improve and optimize our platform features</li>
+                    <li>To prevent fraud and ensure safety on our platform</li>
+                    <li>To comply with legal obligations and regulations</li>
+                    <li>To send promotional offers (with your consent)</li>
+                    <li>To analyze usage patterns and trends</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <strong>Important:</strong> Your location data is only collected when actively using the ride service and is deleted
+                after the ride is completed. We never share your location with third parties without your explicit consent.
+            </div>
+
+            <div class="section">
+                <h2>3. Data Security</h2>
+                <p>
+                    We implement comprehensive security measures to protect your personal information from unauthorized access,
+                    alteration, disclosure, or destruction. This includes:
+                </p>
+                <ul>
+                    <li>Encryption of sensitive data using industry-standard SSL/TLS protocols</li>
+                    <li>Secure servers with firewall protection</li>
+                    <li>Regular security audits and vulnerability assessments</li>
+                    <li>Limited access to personal information for authorized personnel only</li>
+                    <li>Multi-factor authentication for account access</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>4. Sharing Your Information</h2>
+                <p>
+                    We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:
+                </p>
+                <ul>
+                    <li><strong>Service Providers:</strong> With trusted third parties who assist in operating our platform</li>
+                    <li><strong>Legal Compliance:</strong> When required by law or to protect our legal rights</li>
+                    <li><strong>Ride Information:</strong> Your name and rating with drivers during your ride</li>
+                    <li><strong>With Your Consent:</strong> For purposes you explicitly approve</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>5. Cookies and Tracking Technologies</h2>
+                <p>
+                    We use cookies and similar tracking technologies to enhance your experience. Cookies help us remember your preferences,
+                    track usage patterns, and provide personalized content. You can control cookie settings through your browser, though
+                    some features may not function properly if cookies are disabled.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>6. Your Privacy Rights</h2>
+                <p>You have the following rights regarding your personal information:</p>
+                <ul>
+                    <li><strong>Access:</strong> Request access to the personal data we hold about you</li>
+                    <li><strong>Correction:</strong> Request correction of inaccurate or incomplete information</li>
+                    <li><strong>Deletion:</strong> Request deletion of your personal data (right to be forgotten)</li>
+                    <li><strong>Opt-Out:</strong> Opt out of marketing communications at any time</li>
+                    <li><strong>Data Portability:</strong> Request your data in a portable format</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>7. Children's Privacy</h2>
+                <p>
+                    MOWASLA is not intended for children under the age of 18. We do not knowingly collect personal information from
+                    children. If we become aware that we have inadvertently received personal information from a child, we will delete
+                    such information immediately.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>8. Third-Party Links</h2>
+                <p>
+                    Our platform may contain links to third-party websites and applications. We are not responsible for the privacy
+                    practices of these external sites. We encourage you to review their privacy policies before providing any personal information.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>9. Policy Updates</h2>
+                <p>
+                    We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements,
+                    or other factors. We will notify you of significant changes by posting the updated policy on our platform and updating
+                    the "Last Updated" date. Your continued use of our services constitutes acceptance of the updated policy.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>10. Contact Us</h2>
+                <p>
+                    If you have questions, concerns, or requests regarding this Privacy Policy or our privacy practices, please contact us:
+                </p>
+                <ul>
+                    <li>Email: privacy@mowasla.com</li>
+                    <li>Mailing Address: MOWASLA Inc., Cairo, Egypt</li>
+                    <li>Support Phone: 01013615904 kalemny</li>
+                </ul>
+            </div>
+
+            <div class="contact-box">
+                <h3>Have Privacy Concerns?</h3>
+                <p>We are committed to resolving any privacy issues promptly.</p>
+                <p>Email us at <a href="mailto:privacy@mowasla.com">privacy@mowasla.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 MOWASLA Ride Sharing Platform. All rights reserved. | <a href="/Privacy">Privacy Policy</a></p>
+    </div>
+</body>
+</html>
