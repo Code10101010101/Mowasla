@@ -1,167 +1,77 @@
-Mowasla — Uber-Like Ride-Hailing System
+#  MOWASLA — Full‑Stack Ride‑Hailing Platform
 
-Mowasla is a backend-driven ride-hailing platform inspired by modern mobility services such as Uber and Careem.
-The system connects passengers and drivers through real-time ride management, enabling ride requests, tracking, payments, and administrative monitoring.
+MOWASLA is a complete **Uber‑like ride‑hailing system** built using **C# ASP.NET Core** and **Microsoft SQL Server**. The platform simulates a real‑world transportation service by connecting passengers and drivers through secure authentication, real‑time ride management, and transactional wallet operations.
 
-This project focuses on system architecture design, database modeling, and backend development using C# and SQL.
+---
 
-📌 Project Overview
+## Project Overview
 
-Mowasla simulates a real-world ride-hailing ecosystem where:
+This project demonstrates the design and implementation of a scalable ride‑hailing platform integrating **database engineering, backend development, frontend interaction, security practices, and analytics** within a single system.
 
-Passengers can request and manage rides.
+---
 
-Drivers receive and respond to ride requests.
+##  Passenger Features
 
-Administrators monitor system activity and analytics.
+* Secure registration and login (email & password)
+* Wallet management with real‑time balance updates
+* View recent rides and complete trip history
+* Ride status tracking (ongoing, completed, cancelled)
+* Driver rating system (1–5 stars with comments)
+* Automatic refunds on ride cancellation
+* Optimized multi‑table queries combining ride, driver, route, and location data
 
-All interactions are handled through a structured relational database and backend logic.
+---
 
-The project emphasizes scalable backend design, entity modeling, and real-time workflow handling.
+## Driver Features
 
-🛠️ Tech Stack
+* Secure login using name and password
+* Linked wallet with automatic earnings updates
+* Earnings calculated for completed rides only
+* Active and completed ride management
+* Ratings and feedback visibility
+* Performance and earnings analytics dashboard
 
-Backend Language: C#
+---
 
-Database: SQL (Relational Database Design)
+##  Admin Features
 
-Architecture Style: Layered Backend Architecture
+* Multi‑admin hierarchy with creator tracking
+* Admin account creation and management
+* Monitoring of passengers and drivers
+* Ride, payment, and feedback tracking
+* System‑wide analytics (revenue, activity, trends)
+* Full audit trail with timestamps
 
-Concepts Used:
+---
 
-Object-Oriented Programming (OOP)
+##  Security & Data Integrity
 
-Relational Database Modeling
+* BCrypt password hashing for all users
+* Role‑based access control (RBAC)
+* Session management
+* ACID‑compliant transactions for wallets and rides
+* Parameterized SQL queries to prevent SQL Injection
 
-Transaction Management
+---
 
-Role-Based System Design
+##  Tech Stack & Tools
 
-Real-world Entity Simulation
+* **Backend:** C# ASP.NET Core
+* **Frontend:** ASP.NET Razor Pages (HTML, CSS, JavaScript)
+* **Database:** Microsoft SQL Server (11 normalized tables)
+* **Development Tools:** Visual Studio Code 2022, SQL Server Management Studio 20
 
-🧩 System Architecture
+---
 
-The system connects three main roles:
+##  What This Project Demonstrates
 
-Passenger
+* Real‑world relational database design
+* Full‑stack web application development
+* Secure authentication and authorization
+* Transactional financial logic (wallet & payments)
+* Multi‑role system architecture
+* Analytics‑ready backend design
 
-Driver
+---
 
-Administrator
 
-Core workflow:
-
-Passenger requests a ride.
-
-Nearby drivers receive ride requests.
-
-Driver accepts/rejects the ride.
-
-Ride status updates in real time.
-
-Payment and ratings are processed after trip completion.
-
-Admin monitors system operations and statistics.
-
-🗄️ Database Design
-
-The database models real-world ride-hailing entities:
-
-Passenger
-
-Driver
-
-Vehicle
-
-Ride
-
-Location
-
-Payment
-
-Rating
-
-Wallet
-
-Transaction
-
-Key database features:
-
-Normalized relational schema
-
-Foreign key relationships
-
-Transaction-safe payment handling
-
-Ride lifecycle tracking
-
-Historical data storage
-
- Passenger Features
-
-Request rides
-
-Fare estimation before booking
-
-Live driver tracking
-
-Cancel or reschedule rides
-
-View trip history
-
-Rate drivers after ride completion
-
- Driver Features
-
-Accept or reject incoming ride requests
-
-Update ride status (Arrived → Started → Completed)
-
-Earnings dashboard
-
-Passenger rating system
-
-Ride history tracking
-
-🛡️ Admin Panel Features
-
-User management (Passengers & Drivers)
-
-Monitor ongoing rides
-
-Review system reports
-
-Generate statistics and analytics
-
-Platform activity supervision
-
-🔄 Ride Lifecycle
-Ride Requested
-      ↓
-Driver Matched
-      ↓
-Driver Accepted
-      ↓
-Driver Arrived
-      ↓
-Ride Started
-      ↓
-Ride Completed
-      ↓
-Payment Processed + Rating Submitted
-
-🎯 Key Learning Outcomes
-
-This project demonstrates:
-
-Designing large relational database schemas
-
-Translating real-world systems into software models
-
-Backend workflow orchestration
-
-Handling multi-role system interactions
-
-Implementing transactional operations safely
-
-Building scalable service logic
